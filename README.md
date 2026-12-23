@@ -4,6 +4,8 @@ Automated tests for the seven builtins of 42's minishell: `echo`, `cd`, `pwd`, `
 
 Each builtin is compiled on its own and run in a temporary directory. The test compares `stdout`, `stderr` and the exit status with what is expected, and shows a diff when they differ.
 
+![All seven builtin tests passing](docs/results.png)
+
 Requires Python 3, `make` and a C compiler on Linux or macOS.
 
 It is designed to run from its own repository folder and auto-detect the minishell repository.

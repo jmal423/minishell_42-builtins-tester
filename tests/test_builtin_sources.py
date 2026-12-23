@@ -131,6 +131,8 @@ ALL_CASES = [
 		source_file=BUILTINS_DIR / "ft_env.c",
 		mode="env",
 		args=("env",),
+		# env_from_envp() in ft_env.c calls into the export code
+		extra_sources=(BUILTINS_DIR / "ft_export.c", BUILTINS_DIR / "ft_export_utils.c"),
 		initial_env=(
 			("HOME", lambda workdir: str(workdir)),
 			("PWD", lambda workdir: str(workdir)),
@@ -159,7 +161,8 @@ ALL_CASES = [
 		source_file=BUILTINS_DIR / "ft_exit.c",
 		mode="exit",
 		args=("exit", "7"),
-		expected_stdout="exit\n",
+		# like bash, "exit" is only echoed on an interactive terminal, and on stderr
+		expected_stdout="",
 		expected_returncode=7,
 		last_exit_status=13,
 	),
