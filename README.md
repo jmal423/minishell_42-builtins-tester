@@ -1,6 +1,10 @@
 # builtins-tester
 
-Standalone tester for 42 minishell builtin source files.
+Automated tests for the seven builtins of 42's minishell: `echo`, `cd`, `pwd`, `export`, `env`, `unset` and `exit`.
+
+Each builtin is compiled on its own and run in a temporary directory. The test compares `stdout`, `stderr` and the exit status with what is expected, and shows a diff when they differ.
+
+Requires Python 3, `make` and a C compiler on Linux or macOS.
 
 It is designed to run from its own repository folder and auto-detect the minishell repository.
 
